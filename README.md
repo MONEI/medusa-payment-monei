@@ -365,7 +365,7 @@ pnpm exec vp check  # format, lint and type checks
 
 ### Release
 
-Releases use [release-it](https://github.com/release-it/release-it) with the conventional changelog plugin. It runs the unit tests, bumps the version, updates `CHANGELOG.md`, tags `v<version>` and creates the GitHub release. When the GitHub release is published, the publish workflow runs the end-to-end tests and then publishes the package to npm. If the tests fail, npm does not get the version: run the failed jobs again.
+Releases use [release-it](https://github.com/release-it/release-it) with the conventional changelog plugin. It runs the unit tests, bumps the version, updates `CHANGELOG.md`, tags `v<version>` and creates the GitHub release. When the GitHub release is published, the publish workflow runs the end-to-end tests and then publishes the package to npm. If the tests fail, npm does not get the version. For an outage of a test system, run the failed jobs again. For a real bug, fix it and release a new version.
 
 ```bash
 pnpm release  # the bump the commit types recommend

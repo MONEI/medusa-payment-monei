@@ -19,6 +19,8 @@ permissions:
 concurrency:
   group: e2e-sandbox
   cancel-in-progress: false
+  # The default keeps one waiting run and cancels it when another arrives.
+  queue: max
 
 jobs:
   e2e:
