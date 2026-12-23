@@ -34,11 +34,3 @@ jobs:
       # Builds first: the packaging test reads .medusa/server.
       - name: Test
         run: vp run test
-
-  # No skip without the secret: a run that cannot pay against MONEI fails.
-  e2e:
-    needs: test
-    uses: ./.github/workflows/e2e-nightly.yml
-    secrets:
-      MONEI_TEST_API_KEY: ${{ secrets.MONEI_TEST_API_KEY }}
-      MONEI_TEST_ACCOUNT_ID: ${{ secrets.MONEI_TEST_ACCOUNT_ID }}

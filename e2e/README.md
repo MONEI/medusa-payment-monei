@@ -140,4 +140,4 @@ The `visual-browser` image tag and its `playwright run-server` version must equa
 
 ## CI
 
-`.github/workflows/e2e-nightly.yml` runs the suite every night and on manual dispatch. `.github/workflows/test.yml` calls it on every pull request and push to `main`, after the unit tests. The job fails when `MONEI_TEST_API_KEY` is missing. It uploads the report and traces as the `playwright-report` artifact.
+`.github/workflows/e2e.yml` runs the suite on manual dispatch. `.github/workflows/publish.yml` calls it when a GitHub release is published, before the npm publish. Pull requests run only the unit tests. The job fails when `MONEI_TEST_API_KEY` is missing. It uploads the report and traces as the `playwright-report` artifact.

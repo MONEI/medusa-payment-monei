@@ -5,12 +5,22 @@ on:
     types: [published]
 
 permissions:
-  id-token: write
   contents: read
 
 jobs:
+  # No skip without the secret: a run that cannot pay against MONEI fails.
+  e2e:
+    uses: ./.github/workflows/e2e.yml
+    secrets:
+      MONEI_TEST_API_KEY: ${{ secrets.MONEI_TEST_API_KEY }}
+      MONEI_TEST_ACCOUNT_ID: ${{ secrets.MONEI_TEST_ACCOUNT_ID }}
+
   publish:
+    needs: e2e
     runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

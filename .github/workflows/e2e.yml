@@ -1,9 +1,7 @@
 name: E2E
 
-# Nightly run, plus the e2e job of test.yml on every PR (workflow_call).
+# Runs from publish.yml before the npm publish (workflow_call), or by hand.
 on:
-  schedule:
-    - cron: "0 3 * * *"
   workflow_dispatch:
   workflow_call:
     secrets:
@@ -16,9 +14,8 @@ on:
 permissions:
   contents: read
 
-# Every run shares one MONEI and PayPal sandbox, so a PR run (workflow_call) and the
-# nightly never run at the same time. A literal group: in a workflow_call run,
-# github.workflow is the caller's name.
+# Every run shares one MONEI and PayPal sandbox, so two runs never run at the same time.
+# A literal group: in a workflow_call run, github.workflow is the caller's name.
 concurrency:
   group: e2e-sandbox
   cancel-in-progress: false
